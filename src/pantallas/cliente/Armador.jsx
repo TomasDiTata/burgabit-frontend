@@ -62,7 +62,6 @@ function Armador({ alAgregar }) {
     const cargarMenu = async () => {
         setCargando(true);
         setErrorAlCargar("");
-/*
         setCategorias(listaCategorias);
         setMenu(listaMenu);
 
@@ -70,7 +69,7 @@ function Armador({ alAgregar }) {
 
         if(medallon) {
             setElegidos([{ ingrediente: medallon, cantidad: 1 }]);
-        }*/
+        }
 
         try {
             const listaCategorias = await pedirApi("/api/categorias");
@@ -99,7 +98,6 @@ function Armador({ alAgregar }) {
         setAviso("");
 
         if(cantidadDe(ingrediente._id) === 0) {
-            setElegidos([{ ingrediente: medallon, cantidad: 1 }]);
             setElegidos([...elegidos, { ingrediente, cantidad: 1 }]);
         } else {
             setElegidos(elegidos.map((elegido) =>
