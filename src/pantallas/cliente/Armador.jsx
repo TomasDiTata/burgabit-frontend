@@ -76,6 +76,12 @@ function Armador({ alAgregar }) {
         }
     };
 
+    
+
+    useEffect(() => {
+        cargarMenu();
+    }, []);
+
     setCategorias(listaCategorias);
         setMenu(listaMenu);
 
@@ -84,10 +90,6 @@ function Armador({ alAgregar }) {
             if(medallon) {
                  setElegidos([{ ingrediente: medallon, cantidad: 1 }]);
             }
-
-    useEffect(() => {
-        cargarMenu();
-    }, []);
 
     // Cuántas unidades lleva de un ingrediente, y cuántas en total de una categoría.
     const cantidadDe = (id) => elegidos.find((elegido) => elegido.ingrediente._id === id)?.cantidad ?? 0;
