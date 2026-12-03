@@ -65,12 +65,12 @@ function Armador({ alAgregar }) {
         setCategorias(listaCategorias);
         setMenu(listaMenu);
 
-        const medallon = listaMenu.find((ingrediente) => ingrediente.nombre.includes("carne"));
+        /*const medallon = listaMenu.find((ingrediente) => ingrediente.nombre.includes("carne"));
 
         if(medallon) {
             setElegidos([{ ingrediente: medallon, cantidad: 1 }]);
         }
-
+*/
         try {
             const listaCategorias = await pedirApi("/api/categorias");
             const listaMenu = await pedirApi("/api/ingredientes/menu");
