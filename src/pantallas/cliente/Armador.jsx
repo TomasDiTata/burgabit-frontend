@@ -62,7 +62,6 @@ function Armador({ alAgregar }) {
     const cargarMenu = async () => {
         setCargando(true);
         setErrorAlCargar("");
-        setMenu(listaMenu);
 
         const medallon = listaMenu.find((ingrediente) => ingrediente.nombre.includes("carne"));
 
