@@ -69,6 +69,12 @@ function Armador({ alAgregar }) {
             const listaMenu = await pedirApi("/api/ingredientes/menu");
             setCategorias(listaCategorias);
             setMenu(listaMenu);
+
+        const medallon = listaMenu.find((ingrediente) => ingrediente.nombre.includes("carne"));
+
+            if(medallon) {
+                 setElegidos([{ ingrediente: medallon, cantidad: 1 }]);
+            }
         } catch (error) {
             setErrorAlCargar(error.message);
         } finally {
@@ -82,14 +88,7 @@ function Armador({ alAgregar }) {
         cargarMenu();
     }, []);
 
-    setCategorias(listaCategorias);
-        setMenu(listaMenu);
-
-        const medallon = listaMenu.find((ingrediente) => ingrediente.nombre.includes("carne"));
-
-            if(medallon) {
-                 setElegidos([{ ingrediente: medallon, cantidad: 1 }]);
-            }
+    
 
     // Cuántas unidades lleva de un ingrediente, y cuántas en total de una categoría.
     const cantidadDe = (id) => elegidos.find((elegido) => elegido.ingrediente._id === id)?.cantidad ?? 0;
